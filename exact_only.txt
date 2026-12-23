@@ -1,0 +1,7 @@
+# 只擋主機名本身、不擋子網域（Public Suffix List 內的共用後綴會自動套用，不必列在這裡）
+1shop.tw            # 開店平台
+s.id                # 短網址服務
+unbouncepages.com   # 登陸頁託管平台
+sgx.com             # 新加坡交易所官網
+mql5.com            # MetaTrader 官方社群
+gm99.com            # 遊戲平台

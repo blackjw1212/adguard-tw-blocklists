@@ -1,0 +1,53 @@
+{
+  "scam-sites": {
+    "upstream_modified": "2026-12-20T22:47:57+00:00",
+    "rules": 103582,
+    "exact_only": [
+      "1shop.tw",
+      "gm99.com",
+      "mql5.com",
+      "myshopify.com",
+      "s3.il-central-1.amazonaws.com",
+      "sgx.com"
+    ],
+    "skipped": {
+      "path_regex": 0,
+      "broad_wildcard": 53,
+      "invalid": 11
+    }
+  },
+  "content-farms": {
+    "upstream_modified": "2026-12-20T22:47:57+00:00",
+    "rules": 17306,
+    "exact_only": [
+      "abruzzo.it",
+      "como.it",
+      "desa.id",
+      "firenze.it",
+      "kyiv.ua",
+      "lazio.it",
+      "livorno.it",
+      "messina.it",
+      "milano.it",
+      "olsztyn.pl",
+      "pavia.it",
+      "piemonte.it",
+      "radio.am",
+      "roma.it",
+      "s.id",
+      "sassari.it",
+      "sicilia.it",
+      "siracusa.it",
+      "torino.it",
+      "toscana.it",
+      "treviso.it",
+      "unbouncepages.com",
+      "verona.it"
+    ],
+    "skipped": {
+      "path_regex": 3224,
+      "broad_wildcard": 6,
+      "invalid": 15
+    }
+  }
+}

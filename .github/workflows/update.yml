@@ -1,0 +1,31 @@
+name: Update lists
+on:
+  schedule:
+    - cron: "17 20 * * *"   # 每天 04:17（台灣時間）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["*.py", "exact_only.txt", "never_block.txt", ".github/workflows/update.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: update-lists
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v test_convert
+      - run: python3 convert.py
+      - name: Commit when changed
+        run: |
+          # GitHub 會停用 60 天沒有活動的公開 repo 排程，所以超過 30 天沒更新時留一筆紀錄
+          age=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          if [ "$age" -ge 30 ]; then date -u +%F > .last-checked; fi
+          git add -A
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update lists $(date -u +%F)"
+          git push
