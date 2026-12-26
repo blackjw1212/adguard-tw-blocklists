@@ -64,6 +64,16 @@ def convert(text, exact_only):
     return sorted(rules, key=lambda r: r.strip("|")), exact, skipped
 
 
+def blocks(rules, host):
+    """Return True if any generated rule would block this host."""
+    names = suffixes(host)
+    if f"|{host}^" in rules or any(f"||{n}^" in rules for n in names):
+        return True
+    # "||name.*^" matches name.<anything>, so compare every leading part of each suffix
+    return any(f"||{'.'.join(n.split('.')[:i])}.*^" in rules
+               for n in names for i in range(1, n.count(".") + 1))
+
+
 def main():
     psl = parse_psl(fetch(PSL_URL))
     if len(psl) < 5000:
@@ -75,8 +85,8 @@ def main():
         text = fetch(RAW + name + ".txt")
         modified = re.search(r"Last modified:\s*(\S+)", text)
         rules, exact, skipped = convert(text, exact_only)
-        blocked = {r[2:-1] for r in rules if r.startswith("||")}
-        bad = [c for c in canaries if any(s in blocked for s in suffixes(c)) or f"|{c}^" in rules]
+        ruleset = set(rules)
+        bad = sorted(c for c in canaries if blocks(ruleset, c))
         if bad:
             sys.exit(f"{name}: would block protected domains: {bad}")
         out = ROOT / f"{name}.txt"
