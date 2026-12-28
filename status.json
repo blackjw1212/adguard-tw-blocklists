@@ -1,6 +1,6 @@
 {
   "scam-sites": {
-    "upstream_modified": "2026-12-20T22:47:57+00:00",
+    "upstream_modified": "2026-12-27T23:14:43+00:00",
     "rules": 103582,
     "exact_only": [
       "1shop.tw",
@@ -17,7 +17,7 @@
     }
   },
   "content-farms": {
-    "upstream_modified": "2026-12-20T22:47:57+00:00",
+    "upstream_modified": "2026-12-27T23:14:43+00:00",
     "rules": 17306,
     "exact_only": [
       "abruzzo.it",

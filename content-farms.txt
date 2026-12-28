@@ -1,5 +1,5 @@
 ! Title: TW 內容農場（含子網域）
-! Upstream last modified: 2026-12-20T22:47:57+00:00
+! Upstream last modified: 2026-12-27T23:14:43+00:00
 ! Expires: 1 day
 ! Source: https://danny0838.github.io/content-farm-terminator/files/blocklist/content-farms.txt
 ! Upstream project: https://danny0838.github.io/content-farm-terminator/ (Danny Lin and contributors)
